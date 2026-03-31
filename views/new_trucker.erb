@@ -1,0 +1,50 @@
+<h2>Add New Trucking Company</h2>
+
+<form action="/truckers/new" method="post">
+  <label for="name">Name:</label>
+  <input type="text" name="name" value="<%= params[:name] %>">
+  <br>
+  <br>
+
+  <label for="haz_certified">Hazardous Certified?</label>
+  <select name="haz_certified">
+    <% if params[:haz_certified] %>
+      <% if params[:haz_certified] == 't' %>
+        <option value="t" selected>Y</option>
+        <option value="f">N</option>
+      <% else %>
+        <option value="f" selected>N</option>
+        <option value="t">Y</option>
+      <% end %>
+    <% else %>
+      <option value="f" selected>N</option>
+      <option value="t">Y</option>
+    <% end %>
+  </select>
+  <br>
+  <br>
+
+  <h3>Address:</h3>
+
+  <label for="street">Number & Street:</label>
+  <input type="text" name="street" value="<%= params[:street] %>">
+  <br>
+  <br>
+
+  <label for="city">City:</label>
+  <input type="text" name="city" value="<%= params[:city] %>">
+  <br>
+  <br>
+
+  <label for="state">State:</label>
+  <input type="text" name="state" value="<%= params[:state] %>">
+  <br>
+  <br>
+
+  <button type="submit">Save</button>
+</form>
+<br>
+
+<a href="/truckers/page/0">
+  <button>Cancel</button>
+</a>

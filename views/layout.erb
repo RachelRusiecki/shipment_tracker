@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shipment Tracker</title>
+  <script src="/javascripts/jquery-3.7.1.js"></script>
+  <script src="/javascripts/app.js"></script>
+</head>
+
+<body>
+  <header>
+    <h1>Shipment Tracker</h1>
+
+    <% session[:error].uniq! %>
+    <% session[:error].size.times do %>
+      <p><%= session[:error].pop %></p>
+    <% end %>
+
+    <% if session[:success] %>
+      <p><%= session.delete(:success) %></p>
+    <% end %>
+  </header>
+
+  <main>
+    <%== yield %>
+  </main>
+
+  <% if session[:username] %>
+    <br>
+    <form action="/logout" method="post">
+      <button type="submit">Log Out</button>
+    </form>
+  <% end %>
+</body>
+</html>

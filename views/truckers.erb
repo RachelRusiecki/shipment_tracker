@@ -1,0 +1,49 @@
+<h2>Trucking Companies</h2>
+
+<% if @truckers.ntuples < 1 %>
+  <p>No current trucking companies to display.</p>
+<% else %>
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Location</th>
+      <th>Hazardous Certified?</th>
+    </tr>
+
+    <% @truckers.each do |tuple| %>
+      <tr>
+        <td><%= tuple['name'] %></td>
+        <td><%= @storage.trucker_location(tuple['id']) %></td>
+        <td><%= tuple['haz_certified'] == 't' ? 'Y' : 'N' %></td>
+        <td>
+          <a href="/truckers/<%= tuple['id'] %>">
+            <button>Details</button>
+          </a>
+        </td>
+      </tr>
+      <% end %>
+  </table>
+<% end %>
+
+<% unless @truckers.ntuples < 1 %>
+  <P>
+    <% if @offset >= 5 %>
+      <a href="/truckers/page/<%= params[:page_num].to_i - 1 %>"><< Prev Page</a>
+    <% end %>
+      Results <%= @offset + 1 %> - <%= (@offset + 5) > @truckers_qty ? @truckers_qty : @offset + 5 %>
+    <% if (@offset + 5) < @truckers_qty %>
+      <a href="/truckers/page/<%= params[:page_num].to_i + 1 %>">Next Page >></a>
+    <% end %>
+  </p>
+<% end %>
+
+<br>
+<a href="/truckers/new">
+  <button>Add New Trucking Company</button>
+</a>
+
+<br>
+<br>
+<a href="/shipments/page/0">
+  <button>Back to Shipments</button>
+</a>

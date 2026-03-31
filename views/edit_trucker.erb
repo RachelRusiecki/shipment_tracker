@@ -1,0 +1,53 @@
+<h2>Edit Company Info</h2>
+
+<form action="/truckers/<%= params[:id] %>/edit" method="post">
+  <label for="name">Name:</label>
+  <input type="text" name="name" value="<%= params[:name] || @trucker.field_values('name')[0] %>">
+  <br>
+  <br>
+
+  <label for="haz_certified">Hazardous Certified?</label>
+  <select name="haz_certified">
+    <% if params[:haz_certified] %>
+      <% if params[:haz_certified] == 't' %>
+        <option value="t" selected>Y</option>
+        <option value="f">N</option>
+      <% else %>
+        <option value="f" selected>N</option>
+        <option value="t">Y</option>
+      <% end %>
+    <% elsif @trucker.field_values('haz_certified')[0] == 't' %>
+      <option value="t" selected>Y</option>
+      <option value="f">N</option>
+    <% else %>
+      <option value="f" selected>N</option>
+      <option value="t">Y</option>
+    <% end %>
+  </select>
+  <br>
+  <br>
+
+  <h3>Address:</h3>
+
+  <label for="street">Number & Street:</label>
+  <input type="text" name="street" value="<%= params[:street] || @address.field_values('street')[0] %>">
+  <br>
+  <br>
+
+  <label for="city">City:</label>
+  <input type="text" name="city" value="<%= params[:city] || @address.field_values('city')[0] %>">
+  <br>
+  <br>
+
+  <label for="state">State:</label>
+  <input type="text" name="state" value="<%= params[:state] || @address.field_values('state')[0] %>">
+  <br>
+  <br>
+
+  <button type="submit">Save</button>
+</form>
+
+<br>
+<a href="/truckers/<%= params[:id] %>">
+  <button>Cancel</button>
+</a>

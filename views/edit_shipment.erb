@@ -1,0 +1,92 @@
+<h2>Edit Shipment</h2>
+
+<form action="/shipments/<%= params[:id] %>/edit" method="post">
+  <label for="del_date">Delivery Date:</label>
+  <input type="date" name="del_date" value="<%= params[:del_date] || @shipment.field_values('del_date')[0] %>">
+  <br>
+  <br>
+
+  <label for="origin_city">Origin City:</label>
+  <input type="text" name="origin_city" value="<%= params[:origin_city] || @shipment.field_values('origin_city')[0] %>">
+
+  <label for="origin_state">Origin State:</label>
+  <input type="text" name="origin_state" value="<%= params[:origin_state] || @shipment.field_values('origin_state')[0] %>">
+  <br>
+  <br>
+
+  <label for="dest_city">Destination City:</label>
+  <input type="text" name="dest_city" value="<%= params[:dest_city] || @shipment.field_values('dest_city')[0] %>">
+
+  <label for="del_state">Destination State:</label>
+  <input type="text" name="dest_state" value="<%= params[:dest_state] || @shipment.field_values('dest_state')[0] %>">
+  <br>
+  <br>
+
+  <label for="hazardous">Hazardous?</label>
+  <select name="hazardous">
+    <% if params[:hazardous] %>
+      <% if params[:hazardous] == 't' %>
+        <option value="t" selected>Y</option>
+        <option value="f">N</option>
+      <% else %>
+        <option value="f" selected>N</option>
+        <option value="t">Y</option>
+      <% end %>
+    <% elsif @shipment.field_values('hazardous')[0] == 't' %>
+      <option value="t" selected>Y</option>
+      <option value="f">N</option>
+    <% else %>
+      <option value="f" selected>N</option>
+      <option value="t">Y</option>
+    <% end %>
+  </select>
+  <br>
+  <br>
+
+  <label for="status">Status:</label>
+  <select name="status">
+    <% statuses.each do |status| %>
+      <% if params[:status] %>
+        <% if params[:status] == status %>
+          <option selected>
+        <% else %>
+          <option>
+        <% end %>
+      <% elsif @shipment.field_values('status')[0] == status %>
+        <option selected>
+      <% else %>
+        <option>
+      <% end %>
+      <%= status %></option>
+    <% end %>
+  </select>
+  <br>
+  <br>
+
+  <label for="trucker_id">Trucking Company:</label>
+  <select name="trucker_id">
+    <% @truckers.each do |tuple| %>
+      <% if params[:trucker_id] %>
+        <% if params[:trucker_id] == tuple['id'] %>
+          <option value="<%= tuple['id'] %>" selected>
+        <% else %>
+          <option value="<%= tuple['id'] %>">
+        <% end %>
+      <% elsif @shipment.field_values('trucker_id')[0] == tuple['id'] %>
+        <option value="<%= tuple['id'] %>" selected>
+      <% else %>
+        <option value="<%= tuple['id'] %>">
+      <% end %>
+      <%= tuple['name'] %> - <%= @storage.trucker_location(tuple['id']) %></option>
+    <% end %>
+  </select>
+  <br>
+  <br>
+
+  <button type="submit">Save</button>
+</form>
+<br>
+
+<a href="/shipments/page/0">
+  <button>Cancel</button>
+</a>

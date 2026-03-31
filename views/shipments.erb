@@ -1,0 +1,84 @@
+<h2>All Shipments</h2>
+
+<% if @shipments.ntuples < 1 %>
+  <p>No current shipments to display.</p>
+<% else %>
+  <table>
+    <tr>
+      <th>Delivery Date</th>
+      <th>Origin City</th>
+      <th>Origin State</th>
+      <th>Destination City</th>
+      <th>Destination State</th>
+      <th>Hazardous?</th>
+      <th>Status</th>
+      <th>Trucking Company</th>
+    </tr>
+
+    <% @shipments.each do |tuple| %>
+      <tr>
+        <td><%= tuple['del_date'] %></td>
+        <td><%= tuple['origin_city'] %></td>
+        <td><%= tuple['origin_state'] %></td>
+        <td><%= tuple['dest_city'] %></td>
+        <td><%= tuple['dest_state'] %></td>
+        <td><%= tuple['hazardous'] == 't' ? 'Y' : 'N' %></td>
+        <td><%= tuple['status'] %></td>
+        <td><%= tuple['name'] %></td>
+        <td>
+          <a href="/shipments/<%= tuple['id'] %>/edit">
+            <button>Edit</button>
+          </a>
+        </td>
+        <td>
+          <form action="/shipments/<%= tuple['id'] %>/delete" method="post" class="delete_shipment">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      <% end %>
+  </table>
+<% end %>
+
+<% unless @shipments.ntuples < 1 %>
+  <P>
+    <% if @offset >= 5 %>
+      <a href="/shipments/page/<%= params[:page_num].to_i - 1 %>"><< Prev Page</a>
+    <% end %>
+      Results <%= @offset + 1 %> - <%= (@offset + 5) > @shipments_qty ? @shipments_qty : @offset + 5 %>
+    <% if (@offset + 5) < @shipments_qty %>
+      <a href="/shipments/page/<%= params[:page_num].to_i + 1 %>">Next Page >></a>
+    <% end %>
+  </p>
+<% end %>
+
+<br>
+<form action="/shipments/results/page/0" method="get">
+  <label for="query_by">Search By:</label>
+  <select name="query_by">
+    <option selected disabled hidden>Choose Search Parameter</option>
+    <option value="del_date">Delivery Date</option>
+    <option value="origin_city">Origin City</option>
+    <option value="origin_state">Origin State</option>
+    <option value="dest_city">Destination City</option>
+    <option value="dest_state">Destination State</option>
+    <option value="hazardous">Hazardous?</option>
+    <option value="status">Status</option>
+    <option value="trucker_id">Trucking Company</option>
+  </select>
+
+  <input type="text" name="query">
+  <button type="submit">Search</button>
+</form>
+
+<br>
+<br>
+<a href="/shipments/new">
+  <button>Add New Shipment</button>
+</a>
+
+<br>
+<br>
+<a href="/truckers/page/0">
+  <button>See Trucking Companies</button>
+</a>

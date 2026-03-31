@@ -1,0 +1,28 @@
+<h2><%= @trucker_name %></h2>
+
+<% if @haz_certified %>
+  <p>Trucker is hazardous certified.<p>
+<% else %>
+  <p>Trucker is NOT hazardous certified.<p>
+<% end %>
+
+<h3>Address</h3>
+
+<p><%= @street %></p>
+<p><%= @city_state %></p>
+
+<a href="/truckers/<%= params[:id] %>/edit">
+  <button>Edit Info</button>
+</a>
+
+<br>
+<br>
+<a href="/truckers/page/0">
+  <button>Back to All Companies</button>
+</a>
+
+<br>
+<br>
+<form action="/truckers/<%= params[:id] %>/delete" method="post" class="delete_trucker">
+  <button type="submit">Delete Trucking Company</button>
+</form>
